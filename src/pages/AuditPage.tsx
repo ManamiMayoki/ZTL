@@ -26,6 +26,10 @@ export const AuditPage: React.FC = () => {
   const [evalReport, setEvalReport] = useState(() => runAiEvaluationSuite());
 
   const recentFirstBlocks = useMemo(() => [...auditBlocks].reverse(), [auditBlocks]);
+  const verificationBlock = useMemo(
+    () => auditBlocks.find((b) => b.action === 'DEPLOYMENT_VERIFICATION_RECORDED'),
+    [auditBlocks]
+  );
 
   const exportAudit = (format: 'json' | 'csv') => {
     let content = '';
@@ -136,6 +140,31 @@ export const AuditPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Production Verification Audit Record */}
+      {verificationBlock && (
+        <div className="glass-card p-6 border border-cyan-500/30 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-sm font-bold">
+              Deployment Verification Audit Block #{verificationBlock.index}
+            </span>
+            <span className="font-mono text-sm text-slate-400">
+              SHA-256: {verificationBlock.hash.slice(0, 24)}...
+            </span>
+          </div>
+          <p className="text-base text-slate-900 dark:text-white font-semibold">
+            {verificationBlock.summary}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 text-sm font-mono text-slate-600 dark:text-slate-300">
+            <div>Routes: {String(verificationBlock.details.routeStatus)}</div>
+            <div>Features: {String(verificationBlock.details.featureClaimsStatus)}</div>
+            <div>AI Eval: {String(verificationBlock.details.evaluationPassRate)}</div>
+            <div>Commit: {String(verificationBlock.details.commitSha)}</div>
+            <div>Test Time: {String(verificationBlock.details.testTime)}</div>
+            <div>URL: {String(verificationBlock.details.deploymentUrl)}</div>
+          </div>
+        </div>
+      )}
 
       {/* AI Evaluation (12 Labelled Test Cases) */}
       <div className="glass-card p-6 space-y-4">

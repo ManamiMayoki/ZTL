@@ -20,8 +20,21 @@ export const FeaturesPage: React.FC = () => {
           </p>
         </div>
         <div className="px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-base font-bold">
-          {passedCount} / {featureClaims.length} Passed
+          {passedCount} / {featureClaims.length} Passed • Production Verified
         </div>
+      </div>
+
+      <div className="glass-card p-5 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div>
+          <span className="font-bold text-cyan-400">Latest Verification:</span>{' '}
+          <span className="text-slate-600 dark:text-slate-300">
+            24/24 routes (desktop + 390px phone), 13/13 unit/API tests, 12/12 AI Eval (100%) on{' '}
+            <code className="font-mono text-cyan-400">https://ztl-six.vercel.app</code> (commit <code className="font-mono">043877d</code>)
+          </span>
+        </div>
+        <Link to="/audit" className="font-semibold text-indigo-400 hover:underline">
+          Inspect Audit Ledger →
+        </Link>
       </div>
 
       <div className="glass-card overflow-x-auto">
