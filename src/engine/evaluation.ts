@@ -8,12 +8,12 @@ import {
   SEED_SCHOOLS,
   SEED_SKILLS,
   SEED_STAFF,
-} from '../data/seed';
-import { analyzeGaps, generateDeterministicPlan } from './alignment';
-import { runFourAgentCopilot, verifyCitationLock } from './agents';
-import { createAuditBlock, verifyAuditChain } from './hash';
-import { runRedTeamAttack } from './redteam';
-import type { Rule } from '../types/domain';
+} from '../data/seed.js';
+import { analyzeGaps, generateDeterministicPlan } from './alignment.js';
+import { runFourAgentCopilot, verifyCitationLock } from './agents.js';
+import { createAuditBlock, verifyAuditChain } from './hash.js';
+import { runRedTeamAttack } from './redteam.js';
+import type { Rule } from '../types/domain.js';
 
 export interface AiEvalCaseResult {
   id: string;

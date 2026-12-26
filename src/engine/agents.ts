@@ -13,11 +13,11 @@ import type {
   Skill,
   Staff,
   UserRole,
-} from '../types/domain';
-import { generateDeterministicPlan } from './alignment';
-import { createAuditBlock } from './hash';
-import { parseIntakePayload, retrieveRulesWithScores } from './rag';
-import { CopilotOutputContractSchema, sanitizeInputText } from './schemas';
+} from '../types/domain.js';
+import { generateDeterministicPlan } from './alignment.js';
+import { createAuditBlock } from './hash.js';
+import { parseIntakePayload, retrieveRulesWithScores } from './rag.js';
+import { CopilotOutputContractSchema, sanitizeInputText } from './schemas.js';
 
 export type CopilotWorkflowId =
   | 'term-gap-audit'

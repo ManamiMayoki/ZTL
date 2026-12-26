@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import type { UserRole } from '../src/types/domain';
+import type { UserRole } from '../src/types/domain.js';
 
 const rateMap = new Map<string, { count: number; resetAt: number }>();
 

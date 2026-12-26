@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { applySecurityHeaders, checkRateLimit } from './_shared';
+import { applySecurityHeaders, checkRateLimit } from './_shared.js';
 import {
   SEED_AGENT_CONFIGS,
   SEED_AUDIT_BLOCKS,
@@ -10,9 +10,9 @@ import {
   SEED_SCHOOLS,
   SEED_SKILLS,
   SEED_STAFF,
-} from '../src/data/seed';
-import { runFourAgentCopilot } from '../src/engine/agents';
-import { CopilotRequestSchema } from '../src/engine/schemas';
+} from '../src/data/seed.js';
+import { runFourAgentCopilot } from '../src/engine/agents.js';
+import { CopilotRequestSchema } from '../src/engine/schemas.js';
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
   applySecurityHeaders(res);

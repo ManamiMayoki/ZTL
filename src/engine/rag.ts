@@ -1,5 +1,5 @@
-import type { RetrievalPassage, Rule, Skill } from '../types/domain';
-import { sanitizeInputText } from './schemas';
+import type { RetrievalPassage, Rule, Skill } from '../types/domain.js';
+import { sanitizeInputText } from './schemas.js';
 
 function tokenize(text: string): string[] {
   return text

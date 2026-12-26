@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { applySecurityHeaders, checkRateLimit } from '../_shared';
-import { verifyAuditChain } from '../../src/engine/hash';
-import { AuditVerifyRequestSchema } from '../../src/engine/schemas';
+import { applySecurityHeaders, checkRateLimit } from '../_shared.js';
+import { verifyAuditChain } from '../../src/engine/hash.js';
+import { AuditVerifyRequestSchema } from '../../src/engine/schemas.js';
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
   applySecurityHeaders(res);

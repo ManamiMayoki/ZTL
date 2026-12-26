@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { applySecurityHeaders, checkRateLimit } from './_shared';
+import { applySecurityHeaders, checkRateLimit } from './_shared.js';
 import {
   SEED_CLASS_NEEDS,
   SEED_COURSES,
@@ -8,9 +8,9 @@ import {
   SEED_SCHOOLS,
   SEED_SKILLS,
   SEED_STAFF,
-} from '../src/data/seed';
-import { analyzeGaps, computeDistrictMetrics } from '../src/engine/alignment';
-import { AnalyzeRequestSchema } from '../src/engine/schemas';
+} from '../src/data/seed.js';
+import { analyzeGaps, computeDistrictMetrics } from '../src/engine/alignment.js';
+import { AnalyzeRequestSchema } from '../src/engine/schemas.js';
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
   applySecurityHeaders(res);

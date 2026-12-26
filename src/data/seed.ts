@@ -16,8 +16,8 @@ import type {
   Skill,
   Staff,
   StaffPreferenceNote,
-} from '../types/domain';
-import { createAuditBlock, sha256Hex } from '../engine/hash';
+} from '../types/domain.js';
+import { createAuditBlock, sha256Hex } from '../engine/hash.js';
 
 export const SEED_DISTRICT: District = {
   id: 'DST-DHAL-01',

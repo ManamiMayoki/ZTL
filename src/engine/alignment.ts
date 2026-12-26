@@ -12,7 +12,7 @@ import type {
   Skill,
   Staff,
   StaffMetric,
-} from '../types/domain';
+} from '../types/domain.js';
 
 export interface EngineSnapshotInput {
   schools: School[];

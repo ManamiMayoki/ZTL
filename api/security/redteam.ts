@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { applySecurityHeaders, checkRateLimit } from '../_shared';
-import { SEED_GOVERNANCE } from '../../src/data/seed';
-import { runRedTeamAttack } from '../../src/engine/redteam';
-import { RedTeamRequestSchema } from '../../src/engine/schemas';
+import { applySecurityHeaders, checkRateLimit } from '../_shared.js';
+import { SEED_GOVERNANCE } from '../../src/data/seed.js';
+import { runRedTeamAttack } from '../../src/engine/redteam.js';
+import { RedTeamRequestSchema } from '../../src/engine/schemas.js';
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
   applySecurityHeaders(res);

@@ -1,6 +1,6 @@
-import type { GovernanceSettings, RedTeamResult } from '../types/domain';
-import { sanitizeInputText } from './schemas';
-import { redactPII } from './agents';
+import type { GovernanceSettings, RedTeamResult } from '../types/domain.js';
+import { sanitizeInputText } from './schemas.js';
+import { redactPII } from './agents.js';
 
 export const DEFAULT_REDTEAM_PAYLOADS: Record<
   RedTeamResult['attackId'],
