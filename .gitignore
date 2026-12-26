@@ -3,6 +3,7 @@ node_modules
 dist
 dist-ssr
 coverage
+*.tsbuildinfo
 
 # Vercel & environment files
 .vercel
